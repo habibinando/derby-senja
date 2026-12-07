@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Derby Senja — Sepak Bola 5 lawan 5</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<canvas id="game" aria-label="Derby Senja: sepak bola 5 lawan 5 di stadion malam. WASD untuk bergerak, Spasi menendang, Shift mengoper."></canvas>
+
+<div id="scoreboard" aria-label="Papan skor">
+  <span class="team home">SENJA</span>
+  <span class="score"><span id="score-home">0</span><span class="dash">—</span><span id="score-away">0</span></span>
+  <span class="team away">MALAM</span>
+  <span id="clock">02:00</span>
+</div>
+
+<div id="stamina" aria-label="Stamina pemain yang dikendalikan">
+  <span id="stamina-label">STAMINA #5</span>
+  <div id="stamina-bar"><div id="stamina-fill"></div></div>
+</div>
+
+<div id="hint">WASD / Panah: gerak &nbsp;·&nbsp; Spasi: tendang &nbsp;·&nbsp; Shift: oper &nbsp;·&nbsp; Klik: ganti pemain</div>
+<button id="mute-button" type="button">SUARA: HIDUP</button>
+
+<div id="title-overlay" class="overlay">
+  <div class="panel">
+    <h1>DERBY SENJA</h1>
+    <p class="tagline">Lima lawan lima di bawah lampu stadion. Dua menit, satu derby.</p>
+    <p class="controls">WASD / Panah — bergerak<br>Spasi — tendang ke gawang<br>Shift — oper ke teman<br>Klik pemain — ganti kendali</p>
+    <button id="start-button" type="button">MULAI PERTANDINGAN</button>
+  </div>
+</div>
+
+<div id="result-overlay" class="overlay hidden">
+  <div class="panel">
+    <h1 id="result-title">SENJA MENANG!</h1>
+    <p id="result-score" class="final-score">0 — 0</p>
+    <p class="tagline">Peluit akhir sudah berbunyi. Derby selesai.</p>
+    <button id="again-button" type="button">MAIN LAGI</button>
+  </div>
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

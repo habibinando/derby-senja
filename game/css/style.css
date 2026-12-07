@@ -1,0 +1,208 @@
+/* Derby Senja — page and HUD styles. Dark dusk theme, amber accent. */
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #0e0a1f;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #f8fafc;
+}
+
+#game {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: block;
+  touch-action: none;
+  box-shadow: 0 0 60px rgba(0, 0, 0, 0.6);
+}
+
+#scoreboard {
+  position: fixed;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 20px;
+  background: rgba(10, 8, 24, 0.82);
+  border: 1px solid rgba(245, 166, 35, 0.45);
+  border-radius: 12px;
+  backdrop-filter: blur(4px);
+  z-index: 5;
+}
+
+#scoreboard .team {
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+}
+
+#scoreboard .team.home { color: #f5a623; }
+#scoreboard .team.away { color: #7aa8ff; }
+
+#scoreboard .score {
+  font-weight: 900;
+  font-size: 26px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+#scoreboard .score .dash { margin: 0 8px; color: #94a3b8; }
+
+#clock {
+  font-weight: 800;
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  color: #e2e8f0;
+  border-left: 1px solid rgba(255, 255, 255, 0.25);
+  padding-left: 14px;
+}
+
+#clock.urgent { color: #f87171; }
+
+#stamina {
+  position: fixed;
+  left: 16px;
+  bottom: 14px;
+  z-index: 5;
+  background: rgba(10, 8, 24, 0.7);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#stamina-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #cbd5e1;
+}
+
+#stamina-bar {
+  width: 160px;
+  height: 8px;
+  margin-top: 5px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#stamina-fill {
+  height: 100%;
+  width: 100%;
+  background: #34d399;
+  border-radius: 4px;
+  transition: width 0.15s linear;
+}
+
+#stamina-fill.low { background: #f87171; }
+
+#hint {
+  position: fixed;
+  right: 16px;
+  bottom: 14px;
+  z-index: 5;
+  font-size: 12px;
+  color: #cbd5e1;
+  background: rgba(10, 8, 24, 0.7);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+#mute-button {
+  position: fixed;
+  right: 16px;
+  top: 14px;
+  z-index: 5;
+  background: rgba(10, 8, 24, 0.82);
+  color: #e2e8f0;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#mute-button:hover { border-color: #f5a623; }
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 6, 24, 0.62);
+  z-index: 10;
+}
+
+.overlay.hidden { display: none; }
+
+.panel {
+  text-align: center;
+  padding: 40px 56px;
+  background: linear-gradient(160deg, #241640, #120b26);
+  border: 1px solid rgba(245, 166, 35, 0.5);
+  border-radius: 20px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+  max-width: 520px;
+}
+
+.panel h1 {
+  margin: 0 0 8px;
+  font-size: 52px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #f5a623;
+  text-shadow: 0 4px 24px rgba(245, 166, 35, 0.45);
+}
+
+.panel h1.win { color: #34d399; text-shadow: 0 4px 24px rgba(52, 211, 153, 0.45); }
+
+.panel .tagline {
+  margin: 0 0 18px;
+  font-size: 16px;
+  color: #e2e8f0;
+}
+
+.panel .controls {
+  margin: 0 0 24px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+.panel .final-score {
+  margin: 0 0 16px;
+  font-size: 44px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.panel button {
+  background: #f5a623;
+  color: #1a1206;
+  border: none;
+  border-radius: 12px;
+  padding: 14px 28px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+}
+
+.panel button:hover { background: #ffc44d; }
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
